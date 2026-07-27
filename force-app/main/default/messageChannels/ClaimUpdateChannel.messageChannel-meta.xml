@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Claim Update Channel</masterLabel>
+    <isExposed>true</isExposed>
+    <description
+  >Notifies subscribers when a Claim is created or updated so dependent components can refresh their data. Published by claimSubmissionWizard on successful submit.</description>
+    <lightningMessageFields>
+        <fieldName>claimId</fieldName>
+        <description>Id of the Claim that changed.</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>eventType</fieldName>
+        <description>Type of change, e.g. "created" or "updated".</description>
+    </lightningMessageFields>
+</LightningMessageChannel>

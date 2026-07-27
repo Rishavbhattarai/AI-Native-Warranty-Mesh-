@@ -1,0 +1,26 @@
+<template>
+  <lightning-card
+    title="Technician Dashboard"
+    icon-name="standard:service_appointment"
+  >
+    <div class="slds-p-horizontal_medium slds-p-bottom_small">
+      <lightning-combobox
+        name="technicianFilter"
+        label="Filter by Technician"
+        value={selectedTechnicianId}
+        options={technicianOptions}
+        onchange={handleFilterChange}
+      ></lightning-combobox>
+    </div>
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <lightning-datatable
+        key-field="Id"
+        data={claims}
+        columns={columns}
+        draft-values={draftValues}
+        onsave={handleSave}
+        hide-checkbox-column
+      ></lightning-datatable>
+    </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,78 @@
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="slds-text-heading_small slds-m-bottom_medium">
+      Step 4: Review &amp; Submit
+    </h2>
+
+    <dl class="slds-list_horizontal slds-wrap">
+      <dt class="slds-item_label slds-text-color_weak slds-truncate">
+        Warranty
+      </dt>
+      <dd class="slds-item_detail slds-truncate">{wizardData.warrantyLabel}</dd>
+
+      <dt class="slds-item_label slds-text-color_weak slds-truncate">
+        Claim Type
+      </dt>
+      <dd class="slds-item_detail slds-truncate">
+        {wizardData.recordTypeName}
+      </dd>
+
+      <dt class="slds-item_label slds-text-color_weak slds-truncate">Region</dt>
+      <dd class="slds-item_detail slds-truncate">{wizardData.region}</dd>
+
+      <dt class="slds-item_label slds-text-color_weak slds-truncate">
+        Description
+      </dt>
+      <dd class="slds-item_detail slds-truncate">{wizardData.description}</dd>
+
+      <dt class="slds-item_label slds-text-color_weak slds-truncate">
+        Estimated Amount
+      </dt>
+      <dd class="slds-item_detail slds-truncate">{claimAmountDisplay}</dd>
+    </dl>
+
+    <template if:true={hasLineItems}>
+      <h3
+        class="slds-text-heading_x-small slds-m-top_medium slds-m-bottom_x-small"
+      >
+        Parts &amp; Labor
+      </h3>
+      <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Description</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Unit Cost</th>
+            <th scope="col">Line Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template for:each={lineItems} for:item="item">
+            <tr key={item.key}>
+              <td>{item.type}</td>
+              <td>{item.description}</td>
+              <td>{item.quantity}</td>
+              <td>{item.unitCost}</td>
+              <td>{item.lineTotal}</td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </template>
+
+    <div class="slds-m-top_medium slds-grid slds-grid_align-spread">
+      <lightning-button
+        label="Back"
+        disabled={isSubmitting}
+        onclick={handleBack}
+      ></lightning-button>
+      <lightning-button
+        variant="brand"
+        label="Submit Claim"
+        onclick={handleSubmit}
+        disabled={isSubmitting}
+      ></lightning-button>
+    </div>
+  </div>
+</template>

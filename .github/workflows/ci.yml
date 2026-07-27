@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lwc:
+    name: Lint & Test LWC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Jest
+        run: npm test
+
+  apex:
+    name: Deploy & Test Apex
+    runs-on: ubuntu-latest
+    needs: lwc
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+
+      - name: Authenticate to org
+        run: |
+          echo "${{ secrets.SFDX_AUTH_URL }}" > ./SFDX_AUTH_URL.txt
+          sf org login sfdx-url --sfdx-url-file ./SFDX_AUTH_URL.txt --alias ci-org --set-default
+          rm ./SFDX_AUTH_URL.txt
+
+      # This project's connected org is a Developer Edition that ships with some
+      # pre-existing, unrelated demo Apex that does not compile cleanly, so
+      # RunLocalTests fails org-wide for reasons unrelated to this project.
+      # RunSpecifiedTests against just this project's own test classes instead.
+      - name: Deploy and run Apex tests
+        run: |
+          sf project deploy start \
+            --target-org ci-org \
+            --source-dir force-app \
+            --test-level RunSpecifiedTests \
+            --tests ClaimTriggerHandlerTest \
+            --tests TriggerHandlerTest \
+            --tests ErrorLoggerTest \
+            --tests WarrantyExpirationBatchTest \
+            --tests WarrantyExpirationSchedulableTest \
+            --tests ClaimSubmissionResourceTest \
+            --tests ClaimSubmissionControllerTest \
+            --tests TechnicianDashboardControllerTest \
+            --tests GetClaimStatusActionTest \
+            --tests CreateWarrantyClaimActionTest \
+            --tests PartsPricingServiceTest \
+            --wait 30

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_End_After_Start</fullName>
+    <active>true</active>
+    <errorConditionFormula
+  >Coverage_End_Date__c &lt;= Coverage_Start_Date__c</errorConditionFormula>
+    <errorMessage
+  >Coverage End Date must be after Coverage Start Date.</errorMessage>
+    <errorDisplayField>Coverage_End_Date__c</errorDisplayField>
+</ValidationRule>

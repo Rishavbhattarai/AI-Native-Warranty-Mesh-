@@ -1,0 +1,24 @@
+<template>
+  <lightning-card
+    title="Live Escalation Alerts"
+    icon-name="utility:notification"
+  >
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <template if:false={hasEscalations}>
+        <p class="slds-text-body_small slds-text-color_weak">
+          Listening for claim escalations in real time…
+        </p>
+      </template>
+      <template if:true={hasEscalations}>
+        <ul class="slds-has-dividers_top-space">
+          <template for:each={recentEscalations} for:item="escalation">
+            <li key={escalation.key} class="slds-item slds-p-vertical_x-small">
+              Claim <strong>{escalation.claimNumber}</strong> escalated in
+              {escalation.region}
+            </li>
+          </template>
+        </ul>
+      </template>
+    </div>
+  </lightning-card>
+</template>

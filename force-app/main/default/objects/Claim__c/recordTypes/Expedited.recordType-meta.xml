@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expedited</fullName>
+    <label>Expedited</label>
+    <active>true</active>
+    <description
+  >High-priority warranty claim with a shortened escalation window.</description>
+</RecordType>

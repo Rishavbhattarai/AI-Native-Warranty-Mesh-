@@ -1,0 +1,44 @@
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="slds-text-heading_small slds-m-bottom_medium">
+      Step 1: Select a Warranty
+    </h2>
+
+    <template if:true={isLoading}>
+      <lightning-spinner
+        alternative-text="Loading warranties"
+        size="small"
+      ></lightning-spinner>
+    </template>
+
+    <template if:true={error}>
+      <div class="slds-text-color_error">{error}</div>
+    </template>
+
+    <template if:true={hasNoWarranties}>
+      <div class="slds-text-color_weak">
+        No active or expiring warranties are available to file a claim against.
+      </div>
+    </template>
+
+    <template if:false={hasNoWarranties}>
+      <lightning-combobox
+        name="warranty"
+        label="Warranty"
+        placeholder="Choose a warranty"
+        value={selectedWarrantyId}
+        options={options}
+        onchange={handleChange}
+      ></lightning-combobox>
+    </template>
+
+    <div class="slds-m-top_medium slds-align_absolute-center">
+      <lightning-button
+        variant="brand"
+        label="Continue"
+        disabled={isContinueDisabled}
+        onclick={handleContinue}
+      ></lightning-button>
+    </div>
+  </div>
+</template>

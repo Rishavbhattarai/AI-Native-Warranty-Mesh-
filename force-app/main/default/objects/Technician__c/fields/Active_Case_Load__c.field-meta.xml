@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Case_Load__c</fullName>
+    <label>Active Case Load</label>
+    <type>Number</type>
+    <precision>4</precision>
+    <scale>0</scale>
+    <defaultValue>0</defaultValue>
+    <description
+  >Count of open Claims currently assigned to this Technician, used by routing logic to balance workload.</description>
+</CustomField>

@@ -1,0 +1,86 @@
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="slds-text-heading_small slds-m-bottom_medium">
+      Step 3: Parts &amp; Labor (optional)
+    </h2>
+
+    <template for:each={rows} for:item="row">
+      <div
+        key={row.key}
+        class="slds-grid slds-gutters slds-m-bottom_x-small slds-p-bottom_x-small line-item-row"
+      >
+        <div class="slds-col slds-size_2-of-12">
+          <lightning-combobox
+            label="Type"
+            variant="label-hidden"
+            data-key={row.key}
+            data-field="type"
+            value={row.type}
+            options={typeOptions}
+            onchange={handleFieldChange}
+          ></lightning-combobox>
+        </div>
+        <div class="slds-col slds-size_4-of-12">
+          <lightning-input
+            label="Description"
+            variant="label-hidden"
+            placeholder="Description"
+            data-key={row.key}
+            data-field="description"
+            value={row.description}
+            onchange={handleFieldChange}
+          ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_2-of-12">
+          <lightning-input
+            type="number"
+            label="Quantity"
+            variant="label-hidden"
+            placeholder="Qty"
+            data-key={row.key}
+            data-field="quantity"
+            value={row.quantity}
+            onchange={handleFieldChange}
+          ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_3-of-12">
+          <lightning-input
+            type="number"
+            step="0.01"
+            formatter="currency"
+            label="Unit Cost"
+            variant="label-hidden"
+            placeholder="Unit Cost"
+            data-key={row.key}
+            data-field="unitCost"
+            value={row.unitCost}
+            onchange={handleFieldChange}
+          ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-12">
+          <lightning-button-icon
+            icon-name="utility:delete"
+            alternative-text="Remove row"
+            data-key={row.key}
+            onclick={handleRemoveRow}
+          ></lightning-button-icon>
+        </div>
+      </div>
+    </template>
+
+    <lightning-button
+      label="Add Line Item"
+      icon-name="utility:add"
+      onclick={handleAddRow}
+    ></lightning-button>
+
+    <div class="slds-m-top_medium slds-grid slds-grid_align-spread">
+      <lightning-button label="Back" onclick={handleBack}></lightning-button>
+      <lightning-button
+        variant="brand"
+        label="Continue"
+        onclick={handleContinue}
+      ></lightning-button>
+    </div>
+  </div>
+</template>

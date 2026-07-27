@@ -1,0 +1,59 @@
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="slds-text-heading_small slds-m-bottom_medium">
+      Step 2: Claim Details
+    </h2>
+
+    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">
+      Warranty: {warrantyLabel}
+    </p>
+
+    <lightning-radio-group
+      name="recordType"
+      label="Claim Type"
+      options={recordTypeOptions}
+      value={recordTypeName}
+      onchange={handleRecordTypeChange}
+      required
+    ></lightning-radio-group>
+
+    <lightning-combobox
+      name="region"
+      label="Region"
+      placeholder="Choose a region"
+      value={region}
+      options={regionOptions}
+      onchange={handleRegionChange}
+      required
+      class="slds-m-top_small"
+    ></lightning-combobox>
+
+    <lightning-textarea
+      name="description"
+      label="Description"
+      value={description}
+      onchange={handleDescriptionChange}
+      class="slds-m-top_small"
+    ></lightning-textarea>
+
+    <lightning-input
+      type="number"
+      formatter="currency"
+      step="0.01"
+      name="claimAmount"
+      label="Estimated Claim Amount"
+      value={claimAmount}
+      onchange={handleClaimAmountChange}
+      class="slds-m-top_small"
+    ></lightning-input>
+
+    <div class="slds-m-top_medium slds-grid slds-grid_align-spread">
+      <lightning-button label="Back" onclick={handleBack}></lightning-button>
+      <lightning-button
+        variant="brand"
+        label="Continue"
+        onclick={handleContinue}
+      ></lightning-button>
+    </div>
+  </div>
+</template>
